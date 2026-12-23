@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ranah Coffee Roaster</title>
+  <meta name="description" content="Ranah Coffee Roaster — kopi yang kami sangrai sendiri, diseduh pekat, disajikan dingin." />
+  <link rel="icon" type="image/png" href="/assets/logo-cream.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet" />
+</head>
+<body>
+  <div class="loader" aria-hidden="true"><img src="/assets/logo-cream.png" alt="" /></div>
+  <canvas id="gl" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="nav">
+    <a href="#hero" class="nav-logo" aria-label="Ranah Coffee Roaster, ke atas"><img src="/assets/logo-cream.png" alt="" /></a>
+    <nav class="nav-links">
+      <a href="#story">Roastery</a>
+      <a href="#menu">Menu</a>
+      <a href="#visit">Kunjungi</a>
+    </nav>
+    <a class="btn btn-small" href="https://www.instagram.com/ranah.coffeeroaster/" target="_blank" rel="noopener">Instagram</a>
+  </header>
+
+  <main>
+    <section id="hero" class="section hero">
+      <div class="content hero-content">
+        <h1 class="hero-logo anim"><img src="/assets/logo-cream.png" alt="Ranah Coffee Roaster" /></h1>
+        <p class="lead anim">Kopi yang kami sangrai sendiri.<br />Diseduh pekat, disajikan dingin.</p>
+        <div class="anim"><a class="btn" href="#menu">Lihat menu</a></div>
+      </div>
+      <div class="scroll-cue" aria-hidden="true"><span>Scroll</span><i></i></div>
+    </section>
+
+    <section id="story" class="section side-right">
+      <div class="content">
+        <p class="eyebrow reveal">01 — Roastery</p>
+        <h2 class="reveal">Disangrai sendiri, dari biji sampai gelas.</h2>
+        <p class="lead reveal">Setiap batch kami sangrai sendiri, supaya rasa yang sampai ke gelasmu selalu sama: bersih, manis, dan pekat.</p>
+      </div>
+    </section>
+
+    <section id="ice" class="section side-left">
+      <div class="content">
+        <p class="eyebrow reveal">02 — Es kopi</p>
+        <h2 class="reveal">Pekat, dingin, tutup rapat.</h2>
+        <p class="lead reveal">Es batu, kopi yang tegas, dan gelas yang berembun. Rasanya tetap utuh sampai tegukan terakhir.</p>
+      </div>
+    </section>
+
+    <!-- MENU: setiap <article> = satu menu. Urutan di sini = urutan saat di-scroll.
+         data-cat     : kopi / nonkopi / matcha (untuk tab kategori)
+         data-bg      : warna latar saat menu tampil
+         data-bottom  : warna lapisan dasar (sirup), data-syrup = tingginya (0–1), data-soft = kehalusan batasnya
+         data-mid     : warna isi utama
+         data-top     : warna foam/cream di atas, data-foam = tebalnya (0 = tanpa foam)
+         data-swirl-col, data-swirl : warna & kekuatan marbling (dipakai matcha)
+         data-particles : aset melayang: beans (default), leaves (default untuk matcha), chocolate
+         data-topping   : taburan di atas foam: zest (kulit jeruk), lotus (lotus crumbs), kosong = tanpa taburan
+         Harga: tambahkan <p class="variant-price">..</p> (saat ini hanya matcha yang harganya diketahui). -->
+    <section id="menu" class="menu">
+      <div class="menu-sticky">
+        <div class="content menu-content">
+          <p class="eyebrow">03 — Our Menu <span class="variant-count"></span></p>
+          <div class="menu-tabs">
+            <button data-tab="kopi">Kopi</button>
+            <button data-tab="nonkopi">Bukan Kopi</button>
+            <button data-tab="matcha">Matcha</button>
+          </div>
+          <div class="variants">
+            <article class="variant is-active" data-cat="kopi" data-bg="#9A1219"
+              data-bottom="#6e3c14" data-mid="#b48c68" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.16" data-soft="0.04" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Kopi</span>
+              <h3>Kopi Susu Ranah</h3>
+              <p class="lead">Kopi susu andalan Ranah, dengan lapisan manis di dasar gelas.</p>
+            </article>
+            <article class="variant" data-cat="kopi" data-bg="#9A1219"
+              data-bottom="#8a5a2b" data-mid="#b8916a" data-top="#f4efe6" data-swirl-col="#ffffff"
+              data-syrup="0.08" data-soft="0.05" data-foam="0.22" data-swirl="0" data-topping="lotus">
+              <span class="variant-cat">Kopi</span>
+              <h3>Butterscotch Sea Salt Latte</h3>
+              <p class="lead">Latte butterscotch dengan cream sea salt dan taburan lotus crumbs di atasnya.</p>
+            </article>
+            <article class="variant" data-cat="kopi" data-bg="#7E0E14"
+              data-bottom="#2a140b" data-mid="#1c0f0a" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.2" data-soft="0.3" data-foam="0.27" data-swirl="0" data-topping="zest">
+              <span class="variant-cat">Kopi</span>
+              <h3>Mont Blanc</h3>
+              <p class="lead">Kopi hitam pekat berselimut cream tebal, ditabur kulit jeruk.</p>
+            </article>
+            <article class="variant" data-cat="kopi" data-bg="#9A1219"
+              data-bottom="#b0782f" data-mid="#c39a6b" data-top="#f4efe6" data-swirl-col="#ffffff"
+              data-syrup="0.12" data-soft="0.04" data-foam="0.24" data-swirl="0">
+              <span class="variant-cat">Kopi</span>
+              <h3>Hazelnut Latte</h3>
+              <p class="lead">Latte dengan sirup hazelnut dan cream di atasnya.</p>
+            </article>
+            <article class="variant" data-cat="kopi" data-bg="#9A1219"
+              data-bottom="#b97a35" data-mid="#c49a6e" data-top="#f4efe6" data-swirl-col="#ffffff"
+              data-syrup="0.12" data-soft="0.04" data-foam="0.24" data-swirl="0">
+              <span class="variant-cat">Kopi</span>
+              <h3>Salted Caramel Latte</h3>
+              <p class="lead">Karamel asin, susu, dan kopi, ditutup cream lembut.</p>
+            </article>
+            <article class="variant" data-hero data-cat="kopi" data-bg="#7E0E14"
+              data-bottom="#3d1d0d" data-mid="#1a0d08" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.35" data-soft="0.35" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Kopi</span>
+              <h3>Kopi Hitam</h3>
+              <p class="lead">Pekat dan bersih. Untuk yang suka kopi apa adanya.</p>
+            </article>
+            <article class="variant" data-cat="nonkopi" data-bg="#7A1016"
+              data-bottom="#5a2008" data-mid="#8a3d12" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.3" data-soft="0.3" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Bukan Kopi</span>
+              <h3>Lemon Tea</h3>
+              <p class="lead">Teh dingin dengan segar lemon.</p>
+            </article>
+            <article class="variant" data-cat="nonkopi" data-bg="#7A1016"
+              data-bottom="#6a2a0c" data-mid="#9a4a1a" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.3" data-soft="0.3" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Bukan Kopi</span>
+              <h3>Lychee Tea</h3>
+              <p class="lead">Teh dingin dengan manis leci.</p>
+            </article>
+            <article class="variant" data-cat="nonkopi" data-bg="#9A1219"
+              data-bottom="#c9622a" data-mid="#e07a3c" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.3" data-soft="0.35" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Bukan Kopi</span>
+              <h3>Thai Tea</h3>
+              <p class="lead">Teh susu khas Thailand, oranye dan creamy.</p>
+            </article>
+            <article class="variant" data-cat="nonkopi" data-particles="chocolate" data-bg="#6B1A12"
+              data-bottom="#3a1a10" data-mid="#4a2418" data-top="#f3ede2" data-swirl-col="#ffffff"
+              data-syrup="0.3" data-soft="0.3" data-foam="0" data-swirl="0">
+              <span class="variant-cat">Bukan Kopi</span>
+              <h3>Chocolate</h3>
+              <p class="lead">Cokelat dingin yang pekat dan manis.</p>
+            </article>
+            <article class="variant" data-cat="matcha" data-bg="#3B4A27"
+              data-bottom="#f1ede0" data-mid="#7a9a40" data-top="#86a44c" data-swirl-col="#f1ede0"
+              data-syrup="0.32" data-soft="0.12" data-foam="0.14" data-swirl="0.85">
+              <span class="variant-cat">Ranah Matcha Series</span>
+              <h3>Matcha Latte</h3>
+              <p class="lead">Real Japanese matcha. Creamy, earthy, sedikit manis, dan seimbang.</p>
+              <p class="variant-price">14K</p>
+            </article>
+            <article class="variant" data-cat="matcha" data-bg="#3B4A27"
+              data-bottom="#6f8f3a" data-mid="#6f8f3a" data-top="#f4f1e8" data-swirl-col="#f1ede0"
+              data-syrup="0.0" data-soft="0.01" data-foam="0.25" data-swirl="0.85" data-topping="lotus">
+              <span class="variant-cat">Ranah Matcha Series</span>
+              <h3>Matcha Sea Salt Latte</h3>
+              <p class="lead">Matcha dengan cream sea salt dan taburan lotus crumbs. 100% ceremonial grade matcha.</p>
+              <p class="variant-price">16K</p>
+            </article>
+          </div>
+          <div class="menu-progress"><i></i></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="visit" class="section side-right">
+      <div class="content">
+        <p class="eyebrow reveal">04 — Dari outlet kami</p>
+        <h2 class="reveal">Mampir, pesan, ulangi.</h2>
+        <figure class="photo reveal">
+          <img src="/assets/cup-photo.png" alt="Es kopi Ranah Coffee dalam gelas plastik berlogo" />
+          <figcaption>@ranah.coffeeroaster</figcaption>
+        </figure>
+        <a class="btn reveal" href="https://www.instagram.com/ranah.coffeeroaster/" target="_blank" rel="noopener">Ikuti di Instagram</a>
+      </div>
+    </section>
+
+    <footer id="footer" class="section footer">
+      <div class="footer-inner">
+        <h2 class="reveal">Sampai jumpa di gelas berikutnya.</h2>
+        <div class="footer-links reveal">
+          <a href="https://www.instagram.com/ranah.coffeeroaster/" target="_blank" rel="noopener">Instagram</a>
+          <a href="#menu">Menu</a>
+          <a href="#hero">Ke atas</a>
+        </div>
+        <p class="copyright">© 2026 Ranah Coffee Roaster</p>
+      </div>
+    </footer>
+  </main>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
