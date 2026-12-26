@@ -279,6 +279,15 @@ h3 { font-size: clamp(3rem, 6.5vw, 6rem); margin-bottom: 18px; }
   .photo { width: min(170px, 44vw); }
   .footer { align-items: flex-end; }
   .footer-links { gap: 20px; flex-wrap: wrap; }
+
+  /* Rata tengah, sejajar dengan gelas yang juga di tengah. */
+  .section, .menu-sticky { justify-content: center; }
+  .content { max-width: 440px; margin: 0 auto; text-align: center; }
+  .lead { margin-left: auto; margin-right: auto; }
+  .hero-logo img { margin: 0 auto 14px; }
+  .menu-tabs { justify-content: center; }
+  .menu-progress { margin: 0 auto; max-width: 240px; }
+  .photo { margin: 6px auto 4px; }
 }
 
 @media (max-width: 800px) and (max-height: 700px) {
