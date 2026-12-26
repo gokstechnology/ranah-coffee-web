@@ -26,6 +26,8 @@ const profileYs = (y0, y1, nCurve, nWall) => {
   return ys.filter((y, i, a) => i === 0 || y > a[i - 1]);
 };
 const V2 = (x, y) => new THREE.Vector2(x, y);
+// Harus sama dengan media query HP di style.css.
+export const MOBILE_QUERY = '(max-width: 800px), (max-aspect-ratio: 4/5)';
 
 export function createScene(canvas, { logoUrl, onReady } = {}) {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
@@ -348,25 +350,44 @@ export function createScene(canvas, { logoUrl, onReady } = {}) {
   let spring = 0;
   const q = new THREE.Quaternion();
   const center = new THREE.Vector3();
+  // Penempatan gelas sesuai ukuran layar (dihitung ulang tiap resize).
+  // sx: pengali posisi horizontal, oy: geser vertikal, sc: skala gelas, sy: pengali posisi vertikal.
+  let layout = { sx: 1, oy: 0, sc: 1, sy: 1 };
+  const CUP_VIS_H = 3.6; // tinggi gelas + tutup (unit 3D)
+  const CUP_VIS_W = 2.7; // lebar bibir tutup (unit 3D)
 
   function resize() {
     const w = window.innerWidth, h = window.innerHeight;
     renderer.setSize(w, h, false);
     camera.aspect = w / h;
     camera.updateProjectionMatrix();
-    mobile = w < 800;
+    mobile = window.matchMedia(MOBILE_QUERY).matches;
+
+    const visH = 2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2));
+    const visW = visH * camera.aspect;
+    if (mobile) {
+      // HP / layar portrait: gelas di pita atas (di bawah nav), teks di bawah (lihat style.css).
+      const top = 84 / h + 0.02;  // tepat di bawah nav
+      const bottom = 0.42;        // teks mulai di 47% dari atas (style.css), sisakan jarak
+      const sc = Math.min(((bottom - top) * visH) / CUP_VIS_H, (0.62 * visW) / CUP_VIS_W, 0.8);
+      // sy = 0: offset vertikal per section (komposisi desktop) diabaikan, gelas tetap di pitanya.
+      layout = { sx: 0, oy: (0.5 - (top + bottom) / 2) * visH, sc, sy: 0 };
+    } else {
+      // Desktop: makin sempit layar, gelas makin ke tengah & mengecil agar tidak terpotong/menimpa teks.
+      const k = THREE.MathUtils.clamp(camera.aspect / 1.75, 0.6, 1.1);
+      layout = { sx: k, oy: 0, sc: THREE.MathUtils.clamp(k * 1.05, 0.72, 1), sy: 1 };
+    }
   }
   resize();
 
   function render(t, dt, velocity = 0, mouse = { x: 0, y: 0 }) {
-    // Di HP gelas ditaruh di tengah atas, teks di bawah.
-    const sx = mobile ? 0 : 1, oy = mobile ? 1.3 : 0, sc = mobile ? 0.55 : 1;
+    const { sx, oy, sc, sy } = layout;
 
     // Konversi pixel layar -> unit 3D di bidang gelas (z = 0), supaya gelas ikut jari.
     const pxToWorld = (2 * camera.position.z * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2))) / window.innerHeight;
     root.position.set(
       state.x * sx + mouse.x * 0.12,
-      state.y + oy + Math.sin(t * 1.1) * 0.06 - state.dragPx * pxToWorld,
+      state.y * sy + oy + Math.sin(t * 1.1) * 0.06 - state.dragPx * pxToWorld,
       0,
     );
     // Mode inspeksi: kursor ke atas = gelas miring memperlihatkan tutup & permukaan atas
@@ -379,7 +400,9 @@ export function createScene(canvas, { logoUrl, onReady } = {}) {
       state.rotY + Math.sin(t * 0.5) * 0.18 * (1 - 0.85 * w) + mouse.x * 0.25 * (1 - w) + state.inspectX * 0.5,
       state.rotZ,
     );
-    root.scale.setScalar(state.scale * sc);
+    // Di HP, saat tutup terangkat gelas sedikit mengecil supaya tutupnya tetap di dalam pita gelas.
+    const lidFit = mobile ? 1 - 0.25 * state.lid : 1;
+    root.scale.setScalar(state.scale * sc * lidFit);
 
     liqUniforms.uSyrup.value = state.liq.syrup;
     liqUniforms.uSoft.value = Math.max(0.01, state.liq.soft);

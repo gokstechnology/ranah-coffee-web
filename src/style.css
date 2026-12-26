@@ -70,7 +70,15 @@ main { position: relative; z-index: 2; }
 }
 .nav-logo img { width: 76px; opacity: 0; transform: translateY(-8px); transition: 0.4s ease; }
 .is-scrolled .nav-logo img { opacity: 1; transform: none; }
-.nav-links { display: flex; gap: 32px; font-weight: 500; font-size: 0.95rem; }
+.nav-links {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 32px;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
 .nav-links a { opacity: 0.8; transition: opacity 0.2s; }
 .nav-links a:hover { opacity: 1; }
 
@@ -78,6 +86,7 @@ main { position: relative; z-index: 2; }
 .section {
   position: relative;
   min-height: 100vh;
+  min-height: 100svh;
   display: flex;
   align-items: center;
   padding: 120px var(--pad);
@@ -122,7 +131,7 @@ h3 { font-size: clamp(3rem, 6.5vw, 6rem); margin-bottom: 18px; }
 
 /* ---------- Hero ---------- */
 .hero { justify-content: flex-start; }
-.hero-logo img { width: min(36vw, 500px); margin-bottom: 26px; }
+.hero-logo img { width: min(30vw, 420px); margin-bottom: 24px; }
 .hero .btn { margin-top: 28px; }
 .scroll-cue {
   position: absolute;
@@ -153,6 +162,7 @@ h3 { font-size: clamp(3rem, 6.5vw, 6rem); margin-bottom: 18px; }
   position: sticky;
   top: 0;
   height: 100vh;
+  height: 100svh;
   display: flex;
   align-items: center;
   padding: 0 var(--pad);
@@ -228,22 +238,61 @@ h3 { font-size: clamp(3rem, 6.5vw, 6rem); margin-bottom: 18px; }
 .footer-links a { border-bottom: 1px solid rgba(255, 244, 214, 0.4); padding-bottom: 2px; }
 .copyright { font-size: 0.85rem; opacity: 0.55; }
 
-/* ---------- HP ---------- */
-@media (max-width: 800px) {
-  .nav-links { display: none; }
-  .section, .menu-sticky { align-items: flex-end; justify-content: flex-start; padding-bottom: 12vh; }
-  .section { padding-top: 0; }
+/* ---------- HP / layar portrait ----------
+   Harus sama dengan MOBILE_QUERY di src/scene.js.
+   Gelas mengisi pita atas (di bawah nav s/d ~44% tinggi layar), teks di bawahnya. */
+@media (max-width: 800px), (max-aspect-ratio: 4/5) {
+  :root { --pad: 22px; }
+  .nav { padding: 14px var(--pad); padding-top: max(14px, env(safe-area-inset-top)); }
+  .nav-logo img { width: 58px; }
+  .nav-links { position: static; transform: none; margin-left: auto; gap: 18px; font-size: 0.9rem; }
+  .nav .btn-small { display: none; } /* Instagram tetap ada di section Kunjungi & footer */
+
+  /* Teks selalu mulai tepat di bawah pita gelas, jadi jaraknya konsisten di semua tinggi layar. */
+  .section, .menu-sticky {
+    align-items: flex-start;
+    justify-content: flex-start;
+    padding-top: 47svh;
+    padding-bottom: calc(6vh + env(safe-area-inset-bottom));
+  }
+  .is-scrolled .nav { background: linear-gradient(rgba(26, 15, 11, 0.35), transparent); }
   .content { max-width: 100%; }
-  .hero-logo img { width: min(50vw, 260px); margin-bottom: 14px; }
-  .hero { padding-bottom: 14vh; }
+  .lead { font-size: 1rem; line-height: 1.55; }
+  .btn { margin-top: 22px; padding: 13px 24px; font-size: 1rem; }
+
+  .hero-logo img { width: min(48vw, 210px); margin-bottom: 14px; }
+  .hero .btn { margin-top: 20px; }
   .scroll-cue { display: none; }
-  .photo { width: min(170px, 44vw); }
-  #visit .content { padding-top: 46vh; }
-  .variants { min-height: 230px; }
-  .menu-tabs { margin-bottom: 18px; }
+
+  h2 { font-size: clamp(1.9rem, 8vw, 2.6rem); margin-bottom: 14px; }
+  h3 { font-size: clamp(2.2rem, 10vw, 3rem); }
+  .eyebrow { font-size: 0.72rem; margin-bottom: 12px; }
+
+  .menu-tabs { margin-bottom: 16px; }
   .menu-tabs button { padding: 6px 12px; font-size: 0.82rem; }
-  h2 { font-size: clamp(2rem, 8.5vw, 2.8rem); }
-  h3 { font-size: clamp(2.6rem, 12vw, 3.6rem); }
+  .variants { min-height: 250px; }
+  .variant h3 { font-size: clamp(1.9rem, 8.5vw, 2.6rem); margin-bottom: 10px; }
+  .variant-cat { font-size: 0.9rem; margin-bottom: 6px; }
+  .variant-price { margin-top: 12px; font-size: 1rem; }
+  .menu-progress { max-width: none; }
+
+  .photo { width: min(170px, 44vw); }
+  .footer { align-items: flex-end; }
+  .footer-links { gap: 20px; flex-wrap: wrap; }
+}
+
+@media (max-width: 800px) and (max-height: 700px) {
+  .photo { width: min(140px, 38vw); }
+  .variants { min-height: 230px; }
+}
+
+/* HP landscape: layar pendek */
+@media (max-height: 500px) and (orientation: landscape) {
+  .section { padding: 80px var(--pad) 40px; }
+  .hero-logo img { width: min(22vw, 240px); }
+  .scroll-cue { display: none; }
+  .variants { min-height: 220px; }
+  .variant h3 { font-size: clamp(2rem, 4vw, 3rem); }
 }
 
 @media (prefers-reduced-motion: reduce) {
